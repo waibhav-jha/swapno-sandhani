@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swapno Sandhani • Color Scheme Explorer</title>
+  <!-- Google Fonts: Cormorant Garamond, Italianno, Plus Jakarta Sans, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES FOR THE 3 COLORWAYS
+       ========================================================================== */
+    
+    /* SCHEME 1: Regal Burgundy & Warm Champagne (Deep Wine Luxury) */
+    :root, [data-theme="scheme-1"] {
+      --bg-page: #1e0910;
+      --bg-surface: #2a0e17;
+      --bg-surface-elevated: #38121f;
+      --bg-frame: rgba(255, 255, 255, 0.03);
+      --border-subtle: rgba(235, 206, 175, 0.16);
+      --border-accent: rgba(230, 180, 120, 0.35);
+      --text-primary: #fdf8f3;
+      --text-secondary: #d6beb2;
+      --text-muted: #9e7f74;
+      --accent-gold: #e2ba84;
+      --accent-glow: rgba(184, 41, 74, 0.25);
+      --btn-bg: #80182f;
+      --btn-text: #fff6ee;
+      --btn-border: #a82442;
+      --card-overlay: rgba(28, 8, 14, 0.72);
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --theme-name: "Scheme 1: Regal Deep Burgundy & Warm Champagne (Opulent Dark Wine)";
+    }
+
+    /* SCHEME 2: Burgundy Atelier & Warm Parchment (Bright Editorial Light Mode) */
+    [data-theme="scheme-2"] {
+      --bg-page: #faf6f0;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #f4ece2;
+      --bg-frame: rgba(109, 24, 41, 0.025);
+      --border-subtle: rgba(109, 24, 41, 0.14);
+      --border-accent: rgba(109, 24, 41, 0.38);
+      --text-primary: #2d1419;
+      --text-secondary: #5a383f;
+      --text-muted: #8b6870;
+      --accent-gold: #8f2038;
+      --accent-glow: rgba(143, 32, 56, 0.12);
+      --btn-bg: #6e1629;
+      --btn-text: #ffffff;
+      --btn-border: #520f1e;
+      --card-overlay: rgba(250, 246, 240, 0.88);
+      --theme-name: "Scheme 2: Burgundy Atelier & Warm Parchment (Bright Editorial Light Mode)";
+    }
+
+    /* SCHEME 3: Cinematic Crimson & Obsidian Noir (Theatrical Director's Cut) */
+    [data-theme="scheme-3"] {
+      --bg-page: #0f0508;
+      --bg-surface: #19090f;
+      --bg-surface-elevated: #260d16;
+      --bg-frame: rgba(220, 38, 70, 0.035);
+      --border-subtle: rgba(220, 38, 70, 0.18);
+      --border-accent: rgba(230, 57, 86, 0.5);
+      --text-primary: #fff5f7;
+      --text-secondary: #dfc2c8;
+      --text-muted: #967079;
+      --accent-gold: #ff5473;
+      --accent-glow: rgba(220, 38, 70, 0.35);
+      --btn-bg: #aa1232;
+      --btn-text: #ffffff;
+      --btn-border: #d41c42;
+      --card-overlay: rgba(15, 5, 8, 0.82);
+      --theme-name: "Scheme 3: Cinematic Crimson & Obsidian Noir (Theatrical Studio Cut)";
+    }
+
+    /* ==========================================================================
+       GLOBAL STYLES & RESET
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+      padding-top: 80px; /* space for sticky switcher */
+    }
+
+    /* ==========================================================================
+       STICKY SCHEME SWITCHER TOOLBAR
+       ========================================================================== */
+    .theme-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      background: rgba(15, 6, 9, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 186, 132, 0.2);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .toolbar-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .toolbar-title {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e2ba84;
+      font-weight: 700;
+    }
+    .toolbar-active-badge {
+      font-size: 11px;
+      color: #dfc2c8;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pill-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #eee;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .theme-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(226, 186, 132, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .theme-pill-btn.active {
+      background: #80182f;
+      color: #fff;
+      border-color: #e2ba84;
+      box-shadow: 0 0 16px rgba(226, 186, 132, 0.3);
+    }
+
+    .color-swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       FULL-SCREEN EDITORIAL SHELL
+       ========================================================================== */
+    .page-wrapper {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 20px clamp(16px, 3.5vw, 56px) 80px;
+    }
+
+    /* Outer structural frame matching Moderna reference */
+    .outer-editorial-frame {
+      border: none;
+      background-color: transparent;
+      padding: 0;
+      position: relative;
+    }
+
+    /* Top Reference Label */
+    .top-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Top Nav Bar inside frame */
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .circle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid var(--text-muted);
+    }
+
+    .brand-mark {
+      text-align: center;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-cta-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-accent);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .nav-cta-btn:hover {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-border);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    /* Secondary Nav Links */
+    .nav-links-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 14px 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-item {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-link-item:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       HERO HEADLINE & TABS
+       ========================================================================== */
+    .hero-section {
+      text-align: center;
+      padding: 24px 0 44px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 6vw, 68px);
+      letter-spacing: 8px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-tabs {
+      display: inline-flex;
+      gap: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-top: 10px;
+    }
+
+    .hero-tab-item {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      padding-bottom: 8px;
+      text-decoration: none;
+    }
+
+    .hero-tab-item.active {
+      color: var(--text-primary);
+    }
+    .hero-tab-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -13px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       6-TILE CURATED PHOTO MOSAIC GRID (Moderna Reference Style)
+       ========================================================================== */
+    .photo-mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, clamp(280px, 28vw, 460px));
+      gap: 10px;
+      margin-bottom: 64px;
+      width: 100%;
+    }
+
+    .mosaic-cell {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mosaic-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) contrast(1.05);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    }
+
+    .mosaic-cell:hover img {
+      transform: scale(1.04);
+      filter: brightness(1) contrast(1.08);
+    }
+
+    /* Center Feature Text Overlay Cell */
+    .mosaic-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--card-overlay);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 2;
+      backdrop-filter: blur(2px);
+    }
+
+    .overlay-tag {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .overlay-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .overlay-specs {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       STORY & NARRATIVE ARCHIVE SECTION
+       ========================================================================== */
+    .story-section {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 64px;
+      background: var(--bg-frame);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .story-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.3;
+      color: var(--text-primary);
+      font-style: italic;
+    }
+
+    .story-body p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .custodians-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .custodian-card h4 {
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .custodian-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       INQUIRY & PRODUCTION BOOKING FORM (Moderna Reference Style)
+       ========================================================================== */
+    .inquiry-section {
+      text-align: center;
+      padding: 48px 20px 64px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .inquiry-heading {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .inquiry-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .inquiry-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 20px;
+      align-items: flex-end;
+    }
+
+    .input-field-group {
+      text-align: left;
+    }
+
+    .input-field-group label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .editorial-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-accent);
+      padding: 8px 0;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .editorial-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .submit-pill-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--btn-border);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 11px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .submit-pill-btn:hover {
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       ADDRESS & LOCATION FEATURE (Moderna Reference Style)
+       ========================================================================== */
+    .location-feature {
+      position: relative;
+      height: 360px;
+      margin-bottom: 60px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .location-feature img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: brightness(0.65) contrast(1.1);
+    }
+
+    .location-overlay-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--card-overlay);
+      padding: 24px;
+    }
+
+    .location-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .location-desc {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      max-width: 440px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .map-circle-trigger {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .map-circle-trigger:hover {
+      background: var(--btn-bg);
+      color: #fff;
+      transform: scale(1.08);
+      border-color: var(--btn-border);
+    }
+
+    /* ==========================================================================
+       DIRECT CONTACTS & SOCIALS (Moderna Reference Style)
+       ========================================================================== */
+    .direct-contacts-section {
+      text-align: center;
+      padding: 20px 0 50px;
+    }
+
+    .contact-phone {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3.2vw, 32px);
+      letter-spacing: 3px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+    .contact-phone:hover {
+      color: var(--accent-gold);
+    }
+
+    .contact-email {
+      font-family: var(--font-display);
+      font-size: clamp(14px, 2vw, 20px);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 30px;
+      transition: color 0.2s ease;
+    }
+    .contact-email:hover {
+      color: var(--accent-gold);
+    }
+
+    .social-circles-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .social-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .social-circle-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       SIDE-BY-SIDE COMPARISON MODAL / DRAWER
+       ========================================================================== */
+    .comparison-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      padding: 24px;
+      margin-top: 40px;
+      border-radius: 8px;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .scheme-card {
+      padding: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .scheme-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+
+    .scheme-card-1 {
+      background: #1e0910;
+      color: #fdf8f3;
+      border-color: #80182f;
+    }
+    .scheme-card-2 {
+      background: #faf6f0;
+      color: #2d1419;
+      border-color: #6e1629;
+    }
+    .scheme-card-3 {
+      background: #0f0508;
+      color: #fff5f7;
+      border-color: #d41c42;
+    }
+
+    .scheme-card h5 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .swatches-row {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .photo-mosaic-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .mosaic-cell {
+        height: 260px;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .custodians-row {
+        grid-template-columns: 1fr;
+      }
+      .inquiry-form-row {
+        grid-template-columns: 1fr;
+      }
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="scheme-1">
+
+  <!-- ========================================================================
+       TOP STICKY THEME SELECTOR TOOLBAR
+       ======================================================================== -->
+  <header class="theme-toolbar">
+    <div class="toolbar-info">
+      <div class="toolbar-title">Swapno Sandhani • Color Palette Explorer</div>
+      <div class="toolbar-active-badge" id="activeThemeLabel">Active: Scheme 1 — Regal Burgundy & Warm Champagne</div>
+    </div>
+    <div class="toolbar-buttons">
+      <button class="theme-pill-btn active" id="btn-scheme-1" onclick="setTheme('scheme-1')">
+        <span class="color-swatch-dot" style="background: #80182f; border: 1px solid #e2ba84;"></span>
+        Scheme 1: Deep Burgundy & Champagne
+      </button>
+      <button class="theme-pill-btn" id="btn-scheme-2" onclick="setTheme('scheme-2')">
+        <span class="color-swatch-dot" style="background: #faf6f0; border: 1px solid #6e1629;"></span>
+        Scheme 2: Atelier & Parchment (Light)
+      </button>
+      <button class="theme-pill-btn" id="btn-scheme-3" onclick="setTheme('scheme-3')">
+        <span class="color-swatch-dot" style="background: #0f0508; border: 1px solid #e63956;"></span>
+        Scheme 3: Crimson & Obsidian Noir
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE CONTENT (INSIDE ARCHITECTURAL EDITORIAL FRAME)
+       ======================================================================== -->
+  <main class="page-wrapper">
+    
+    <div class="outer-editorial-frame">
+
+      <!-- Top Meta Line -->
+      <div class="top-meta-strip">
+        <span>/ 01 — LIVING MUSEUM & STUDIO</span>
+        <span>12 DESHAPRIYA PARK RD, KOLKATA 700026</span>
+        <span>+91 85848 32277 / +91 97484 86524</span>
+      </div>
+
+      <!-- Site Navigation Header -->
+      <nav class="site-nav">
+        <div class="nav-controls">
+          <div class="circle-dot"></div>
+          <div class="circle-dot"></div>
+          <div class="circle-dot"></div>
+        </div>
+
+        <div class="brand-mark">
+          <div class="brand-title">SWAPNO SANDHANI</div>
+          <div class="brand-sub">( DREAM ~ FINDER )</div>
+        </div>
+
+        <button class="nav-cta-btn" onclick="scrollToInquiry()">Request A Shoot</button>
+      </nav>
+
+      <!-- Sub Navigation Links -->
+      <div class="nav-links-row">
+        <a href="#about" class="nav-link-item">About Us</a>
+        <a href="#spaces" class="nav-link-item">Shooting Sets</a>
+        <a href="#spaces" class="nav-link-item">Curio & Art Catalog</a>
+        <a href="#testimonials" class="nav-link-item">Testimonials</a>
+        <a href="#location" class="nav-link-item">Address & Bureau</a>
+        <a href="#inquiry" class="nav-link-item">Contact Us</a>
+      </div>
+
+      <!-- Hero Title Section -->
+      <section class="hero-section">
+        <div class="hero-eyebrow">A 30-Year Love Story & Art Sanctuary</div>
+        <h1 class="hero-main-title">SWAPNO SANDHANI</h1>
+        
+        <div class="hero-tabs">
+          <a href="#spaces" class="hero-tab-item active">Shooting Spaces & Sets</a>
+          <a href="#spaces" class="hero-tab-item">Art & Curios Archive</a>
+        </div>
+      </section>
+
+      <!-- 6-Tile Curated Spatial & Curio Mosaic (Using Real Photos) -->
+      <section class="photo-mosaic-grid" id="spaces">
+        <!-- Tile 1 -->
+        <div class="mosaic-cell">
+          <img src="photos/marriage/IMG-20261121-WA0006.jpg" alt="Swapno Sandhani Living Gallery" onerror="this.src='https://picsum.photos/seed/swapno1/800/800'">
+        </div>
+
+        <!-- Tile 2: Center Feature Overlay Card (Matching Moderna reference) -->
+        <div class="mosaic-cell" style="position: relative;">
+          <img src="photos/fashion/IMG-20261121-WA0008.jpg" alt="Art Collector Corner" onerror="this.src='https://picsum.photos/seed/swapno2/800/800'">
+          <div class="mosaic-cell-overlay">
+            <div class="overlay-tag">Shooting Space Zone 01</div>
+            <h2 class="overlay-title">The Grand Heritage Living Salon</h2>
+            <div class="overlay-specs">180 SQ.M. • NORTH-DAYLIGHT • 30-YR ART</div>
+          </div>
+        </div>
+
+        <!-- Tile 3 -->
+        <div class="mosaic-cell">
+          <img src="photos/marriage/IMG-20261121-WA0010.jpg" alt="Curios and Artifacts" onerror="this.src='https://picsum.photos/seed/swapno3/800/800'">
+        </div>
+
+        <!-- Tile 4 -->
+        <div class="mosaic-cell">
+          <img src="photos/celebrity/IMG-20261121-WA0011.jpg" alt="Statues & Sculptures" onerror="this.src='https://picsum.photos/seed/swapno4/800/800'">
+        </div>
+
+        <!-- Tile 5 -->
+        <div class="mosaic-cell">
+          <img src="photos/fashion/IMG-20261121-WA0024.jpg" alt="Intimate Reading Nook" onerror="this.src='https://picsum.photos/seed/swapno5/800/800'">
+        </div>
+
+        <!-- Tile 6 -->
+        <div class="mosaic-cell">
+          <img src="photos/interior/IMG-20261121-WA0035.jpg" alt="Heritage Corridor" onerror="this.src='https://picsum.photos/seed/swapno6/800/800'">
+        </div>
+      </section>
+
+      <!-- Story / Introduction Section -->
+      <section class="story-section" id="about">
+        <div class="story-grid">
+          <div>
+            <div class="hero-eyebrow">The Origin Story</div>
+            <h3 class="story-lead">
+              "SWAPNO-SANDHANI is a love story, a studio, a living museum, and an enduring nostalgia."
+            </h3>
+          </div>
+          <div class="story-body">
+            <p>
+              Started around thirty years back with the ambitious dreams of a young couple, <strong>Swapno-Sandhani (Dream ~ Finder)</strong> is not an artificial film set — it is a living home where thirty years of pan-Indian journeys breathe in every room.
+            </p>
+            <p>
+              From remote artisanal settlements to historic craft bazars, every painting, statue, model, curio, and silhouette has been gathered with intimate devotion. One could sit for hours tracing the origin, historical lineage, and the human lives behind each treasure.
+            </p>
+          </div>
+        </div>
+
+        <!-- The Custodians -->
+        <div class="custodians-row">
+          <div class="custodian-card">
+            <h4>INDRAKSHI</h4>
+            <p>An articulate & avid English literature fellow, presently a full-time English <em>Didimoni</em> from home and soulful art collector.</p>
+          </div>
+          <div class="custodian-card">
+            <h4>VINAY</h4>
+            <p>A postgraduate and senior finance executive whose nationwide travels unraveled the rich artistic tapestry of India.</p>
+          </div>
+          <div class="custodian-card">
+            <h4>WAIBHAV</h4>
+            <p>A Computer Science engineering student assisting his parents in preserving, digitizing, and continuing the timeless legacy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Production Booking & Inquiry Form (Matching Moderna Reference) -->
+      <section class="inquiry-section" id="inquiry">
+        <h2 class="inquiry-heading">WANT TO BOOK A SHOOT OR PLAN A RECCE TO THE SPACE?</h2>
+        <p class="inquiry-subtext">
+          To arrange a shoot, location recce, or archival walkthrough, simply fill out the form below. We coordinate dates, crew capacity, and lighting conditions directly.
+        </p>
+
+        <form onsubmit="event.preventDefault(); alert('Inquiry sent! This is a preview demonstration.');" class="inquiry-form-row">
+          <div class="input-field-group">
+            <label>Name / Production House</label>
+            <input type="text" class="editorial-input" placeholder="e.g. Dharma / Vogue / Independent" required>
+          </div>
+          <div class="input-field-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" class="editorial-input" placeholder="+91 98300 00000" required>
+          </div>
+          <div class="input-field-group">
+            <label>Project Details / Date</label>
+            <input type="text" class="editorial-input" placeholder="Film, ad, fashion or portrait" required>
+          </div>
+          <div>
+            <button type="submit" class="submit-pill-btn">Send Inquiry</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Address / Bureau Feature Banner (Matching Moderna Reference) -->
+      <section class="location-feature" id="location">
+        <img src="photos/interior/location-bureau-bg.jpg" alt="Swapno Sandhani Bureau Heritage Interior" onerror="this.src='photos/marriage/IMG-20261121-WA0006.jpg'">
+        <div class="location-overlay-card">
+          <h2 class="location-title">ADDRESS OF THE SPACE</h2>
+          <p class="location-desc">SWAPNO SANDHANI HERITAGE STUDIO • KOLKATA, INDIA • AVAILABLE FOR VERIFIED FILM, AD & EDITORIAL PRODUCTIONS</p>
+          <a href="#inquiry" class="map-circle-trigger">Recce<br>Access</a>
+        </div>
+      </section>
+
+      <!-- Direct Contact Numbers & Socials -->
+      <section class="direct-contacts-section">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 8px;">
+          <a href="tel:+918584832277" class="contact-phone">+91 85848 32277</a>
+          <span style="font-size: 24px; color: var(--accent-gold); opacity: 0.6;">/</span>
+          <a href="tel:+919748486524" class="contact-phone">+91 97484 86524</a>
+        </div>
+        <a href="mailto:jhavinay3@gmail.com" class="contact-email">JHAVINAY3@GMAIL.COM</a>
+
+        <div class="social-circles-row">
+          <a href="#" class="social-circle-btn" title="Instagram">IG</a>
+          <a href="#" class="social-circle-btn" title="WhatsApp">WA</a>
+          <a href="#" class="social-circle-btn" title="YouTube">YT</a>
+          <a href="#" class="social-circle-btn" title="Vimeo">VM</a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div>© 2026 SWAPNO SANDHANI. ALL RIGHTS RESERVED.</div>
+        <div class="footer-links">
+          <a href="#about">Story</a>
+          <a href="#spaces">Spaces</a>
+          <a href="#inquiry">Booking Guidelines</a>
+          <a href="#inquiry">Privacy</a>
+        </div>
+      </footer>
+
+    </div><!-- /outer-editorial-frame -->
+
+    <!-- ========================================================================
+         PALETTE COMPARISON DECK (BOTTOM EXPLANATION)
+         ======================================================================== -->
+    <div class="comparison-strip">
+      <div style="font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px;">
+        Palette Comparison Summary
+      </div>
+      <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+        Click any card below to switch the entire page preview above into that colorway:
+      </p>
+
+      <div class="comparison-grid">
+        <!-- Scheme 1 Card -->
+        <div class="scheme-card scheme-card-1" onclick="setTheme('scheme-1')">
+          <h5>1. Regal Deep Burgundy & Champagne</h5>
+          <p style="font-size: 12px; opacity: 0.85;">
+            Rich deep wine (#1E0910), warm champagne typography (#FDF8F3), and burnished gold accents (#E2BA84). Gives an opulent, royal, warm private-sanctum glow.
+          </p>
+          <div class="swatches-row">
+            <span class="swatch" style="background: #1e0910;"></span>
+            <span class="swatch" style="background: #2a0e17;"></span>
+            <span class="swatch" style="background: #80182f;"></span>
+            <span class="swatch" style="background: #e2ba84;"></span>
+            <span class="swatch" style="background: #fdf8f3;"></span>
+          </div>
+          <div style="font-size: 11px; font-weight: 600; color: #e2ba84; margin-top: 6px;">Recommended for cinematic art & shoots →</div>
+        </div>
+
+        <!-- Scheme 2 Card -->
+        <div class="scheme-card scheme-card-2" onclick="setTheme('scheme-2')">
+          <h5>2. Burgundy Atelier & Parchment</h5>
+          <p style="font-size: 12px; opacity: 0.85;">
+            Luminous warm ivory background (#FAF6F0), deep cabernet/burgundy headlines (#6E1629), crisp museum monograph typography. Clean, bright, prestigious.
+          </p>
+          <div class="swatches-row">
+            <span class="swatch" style="background: #faf6f0;"></span>
+            <span class="swatch" style="background: #f4ece2;"></span>
+            <span class="swatch" style="background: #6e1629;"></span>
+            <span class="swatch" style="background: #8f2038;"></span>
+            <span class="swatch" style="background: #2d1419;"></span>
+          </div>
+          <div style="font-size: 11px; font-weight: 600; color: #6e1629; margin-top: 6px;">Editorial light mode for airy visual clarity →</div>
+        </div>
+
+        <!-- Scheme 3 Card -->
+        <div class="scheme-card scheme-card-3" onclick="setTheme('scheme-3')">
+          <h5>3. Crimson & Obsidian Noir</h5>
+          <p style="font-size: 12px; opacity: 0.85;">
+            Smoked obsidian noir (#0F0508) with high-contrast crimson highlights (#E63956) and pure white starlight accents. Dramatic, modern, film director's monitor vibe.
+          </p>
+          <div class="swatches-row">
+            <span class="swatch" style="background: #0f0508;"></span>
+            <span class="swatch" style="background: #260d16;"></span>
+            <span class="swatch" style="background: #aa1232;"></span>
+            <span class="swatch" style="background: #e63956;"></span>
+            <span class="swatch" style="background: #fff5f7;"></span>
+          </div>
+          <div style="font-size: 11px; font-weight: 600; color: #ff5473; margin-top: 6px;">Theatrical high-contrast OTT cut →</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      
+      // Update buttons
+      document.querySelectorAll('.theme-pill-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + theme);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Update text
+      const labels = {
+        'scheme-1': 'Active: Scheme 1 — Regal Deep Burgundy & Warm Champagne (Opulent Dark Wine)',
+        'scheme-2': 'Active: Scheme 2 — Burgundy Atelier & Warm Parchment (Bright Editorial Light Mode)',
+        'scheme-3': 'Active: Scheme 3 — Cinematic Crimson & Obsidian Noir (Theatrical Studio Cut)'
+      };
+      document.getElementById('activeThemeLabel').textContent = labels[theme] || '';
+    }
+
+    function scrollToInquiry() {
+      const el = document.getElementById('inquiry');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

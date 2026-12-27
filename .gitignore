@@ -1,0 +1,7 @@
+# Exclude the alternate Maison Pure version
+anotherview/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db

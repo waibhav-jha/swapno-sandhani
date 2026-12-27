@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swapno Sandhani • Dream ~ Finder | Film Shooting Space & 30-Year Heritage Archive</title>
+  <meta name="description" content="Swapno Sandhani (Dream ~ Finder) is a 30-year living art museum, heritage studio, and film shooting space in Kolkata curated by Indrakshi, Vinay, and Waibhav. Located at 12 Deshapriya Park Road, Kolkata 700026.">
+  <meta name="theme-color" content="#0b0306">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Swapno Sandhani • Dream ~ Finder | Film Location & Living Art Museum">
+  <meta property="og:description" content="A 30-year love story, studio, museum, and nostalgia in South Kolkata. Available for film, OTT, ad, and editorial photography productions.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cinzel (Display), Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
+  <!-- Gallery Catalog Data (225 Items) & Main App Logic -->
+  <script src="js/gallery-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Main Website Shell -->
+  <div class="site-wrapper">
+
+    <!-- Architectural Editorial Frame (Moderna Reference Structure) -->
+    <div class="outer-editorial-frame">
+
+      <!-- ====================================================================
+           TOP METADATA STRIP
+           ==================================================================== -->
+      <div class="top-meta-strip">
+        <span>/ 01 — LIVING MUSEUM & SHOOTING SPACE</span>
+        <span>12 DESHAPRIYA PARK RD, KOLKATA <span class="meta-accent">700026</span></span>
+        <span>INQUIRIES: <a href="tel:+918584832277" style="color: inherit;">+91 85848 32277</a> &nbsp;/&nbsp; <a href="tel:+919748486524" style="color: inherit;">+91 97484 86524</a></span>
+      </div>
+
+      <!-- ====================================================================
+           SITE NAVIGATION HEADER
+           ==================================================================== -->
+      <header class="site-nav">
+        <!-- Triple Status Dots -->
+        <div class="nav-controls" aria-hidden="true">
+          <div class="circle-dot"></div>
+          <div class="circle-dot"></div>
+          <div class="circle-dot"></div>
+        </div>
+
+        <!-- Center Brand Mark -->
+        <div class="brand-mark">
+          <a href="#" class="brand-title">SWAPNO SANDHANI</a>
+          <div class="brand-sub">( DREAM ~ FINDER )</div>
+        </div>
+
+        <!-- Nav Right CTA -->
+        <a href="#inquiry" class="nav-cta-btn">Book A Shoot</a>
+      </header>
+
+      <!-- Sub-Navigation Bar -->
+      <nav class="nav-links-row" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link-item">The Story</a>
+        <a href="#sets" class="nav-link-item">Curated Sets</a>
+        <a href="#gallery" class="nav-link-item">Archive Catalog (225)</a>
+        <a href="#testimonials" class="nav-link-item">Voices</a>
+        <a href="#location" class="nav-link-item">Address & Bureau</a>
+        <a href="#inquiry" class="nav-link-item">Book & Contact</a>
+      </nav>
+
+      <!-- ====================================================================
+           HERO TITLE & TAB SWITCHER
+           ==================================================================== -->
+      <section class="hero-section" id="hero">
+        <div class="hero-eyebrow">A 30-Year Love Story, Studio & Museum</div>
+        <h1 class="hero-main-title">SWAPNO SANDHANI</h1>
+
+        <div class="hero-tabs" role="tablist">
+          <a href="#sets" class="hero-tab-item active" role="tab" aria-selected="true">Production Sets & Spaces</a>
+          <a href="#gallery" class="hero-tab-item" role="tab" aria-selected="false">30-Year Art Archive</a>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6-TILE CURATED SPATIAL MOSAIC (Moderna Reference Architecture)
+           ==================================================================== -->
+      <section class="photo-mosaic-grid" id="sets" aria-label="Signature Shooting Sets">
+        <!-- Tile 1 -->
+        <div class="mosaic-cell" onclick="openHeroLightbox('photos/marriage/IMG-20261121-WA0006.jpg', 'Grand Spatial Salon', 'Shooting Zone', 'Bengal & Colonial Antiques', 'Natural North Daylight')">
+          <img src="photos/marriage/IMG-20261121-WA0006.jpg" alt="Swapno Sandhani Living Gallery" onerror="this.src='https://picsum.photos/seed/swapno1/800/800'">
+        </div>
+
+        <!-- Tile 2: Center Feature Overlay Card (Moderna Reference Style) -->
+        <div class="mosaic-cell" style="position: relative;" onclick="openHeroLightbox('photos/fashion/IMG-20261121-WA0008.jpg', 'The Grand Heritage Living Salon', 'Shooting Space Zone 01', 'Pan-Indian Antiquities & Terracotta', '180 SQ.M. • North-Facing Daylight • 30-Yr Antiques')">
+          <img src="photos/fashion/IMG-20261121-WA0008.jpg" alt="Art Collector Salon" onerror="this.src='https://picsum.photos/seed/swapno2/800/800'">
+          <div class="mosaic-cell-overlay">
+            <div class="overlay-tag">Shooting Space Zone 01</div>
+            <h2 class="overlay-title">The Grand Heritage Living Salon</h2>
+            <div class="overlay-specs">180 SQ.M. • NORTH-DAYLIGHT • 30-YR ART</div>
+          </div>
+        </div>
+
+        <!-- Tile 3 -->
+        <div class="mosaic-cell" onclick="openHeroLightbox('photos/marriage/IMG-20261121-WA0010.jpg', 'Curio & Statues Gallery', 'Shooting Zone', 'Bastar & Odisha Bronze Traditions', 'Warm Afternoon Rim Light')">
+          <img src="photos/marriage/IMG-20261121-WA0010.jpg" alt="Curios and Artifacts" onerror="this.src='https://picsum.photos/seed/swapno3/800/800'">
+        </div>
+
+        <!-- Tile 4 -->
+        <div class="mosaic-cell" onclick="openHeroLightbox('photos/celebrity/IMG-20261121-WA0011.jpg', 'Sculptural Arcades', 'Shooting Zone', 'Terracotta & Stone Carvings', 'Dramatic Side-Light Shadows')">
+          <img src="photos/celebrity/IMG-20261121-WA0011.jpg" alt="Statues & Sculptures" onerror="this.src='https://picsum.photos/seed/swapno4/800/800'">
+        </div>
+
+        <!-- Tile 5 -->
+        <div class="mosaic-cell" onclick="openHeroLightbox('photos/fashion/IMG-20261121-WA0024.jpg', 'Literature Study & Reading Corner', 'Shooting Zone', 'Indrakshi Didimoni Private Library', 'Diffused Soft Window Light')">
+          <img src="photos/fashion/IMG-20261121-WA0024.jpg" alt="Intimate Reading Nook" onerror="this.src='https://picsum.photos/seed/swapno5/800/800'">
+        </div>
+
+        <!-- Tile 6 -->
+        <div class="mosaic-cell" onclick="openHeroLightbox('photos/interior/IMG-20261121-WA0035.jpg', 'Heritage Corridor & Brass Showcase', 'Shooting Zone', 'Varanasi & South Indian Bronze', 'High Atmospheric Contrast')">
+          <img src="photos/interior/IMG-20261121-WA0035.jpg" alt="Heritage Corridor" onerror="this.src='https://picsum.photos/seed/swapno6/800/800'">
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           ABOUT US • MINIMALIST DIRECTOR'S MANIFESTO
+           ==================================================================== -->
+      <section class="manifesto-section" id="about">
+        <div class="manifesto-quote-wrapper">
+          <div class="manifesto-quote-eyebrow">The Director's Manifesto</div>
+          <blockquote class="manifesto-quote">
+            "SWAPNO-SANDHANI is a love story, a studio, a museum & a nostalgia."
+          </blockquote>
+          <p class="manifesto-lead-text">
+            Started around thirty years back with the ambitious dreams of a young couple, <strong>Swapno-Sandhani (Dream ~ Finder)</strong> grew from a shared passion into a timeless sanctuary. Travelling the length and breadth of India, every painting, statue, model, curio, and silhouette was personally discovered with deep devotion. Here, one can sit for hours uncovering the origin, historical lineage, and the human life of the artisan behind each treasure.
+          </p>
+        </div>
+
+        <!-- Three Custodians Bio Badges -->
+        <div class="custodians-grid">
+          <!-- Indrakshi -->
+          <article class="custodian-card">
+            <div class="custodian-role-tag">Soul & Curation</div>
+            <h3 class="custodian-name">INDRAKSHI</h3>
+            <p class="custodian-bio">
+              An articulate and avid English literature fellow, presently a full-time English <em>Didimoni</em> from home and a soulful art collector whose poetic sensibility breathes in every corner.
+            </p>
+          </article>
+
+          <!-- Vinay -->
+          <article class="custodian-card">
+            <div class="custodian-role-tag">Journey & Vision</div>
+            <h3 class="custodian-name">VINAY</h3>
+            <p class="custodian-bio">
+              A postgraduate and senior finance executive whose extensive travels across India over three decades brought home the rich, diverse cultural artifacts that shape the house.
+            </p>
+          </article>
+
+          <!-- Waibhav -->
+          <article class="custodian-card">
+            <div class="custodian-role-tag">Next-Gen Custodian</div>
+            <h3 class="custodian-name">WAIBHAV</h3>
+            <p class="custodian-bio">
+              An engineering student of Computer Science assisting his parents to maintain, conserve, digitize, and extend this timeless legacy for modern cinema and creators.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CATALOG & CONTINUOUS MASONRY GALLERY SECTION
+           ==================================================================== -->
+      <section class="gallery-section" id="gallery">
+        <div class="section-header-block">
+          <div class="section-eyebrow">Production Catalog & Spatial Archive</div>
+          <h2 class="section-heading">CURATED SHOOT CATEGORIES</h2>
+          <p class="section-subtext" id="galleryCountBadge">Explore 225 Sets for Marriage, Celebrity, Fashion & Heritage Interior Shoots</p>
+        </div>
+
+        <!-- Filter Controls Bar -->
+        <div class="gallery-controls-bar">
+          <div class="gallery-filter-tabs" role="tablist">
+            <button class="filter-pill-btn active" data-category="all" role="tab">All Productions (225)</button>
+            <button class="filter-pill-btn" data-category="marriage" role="tab">Marriage Shoots (46)</button>
+            <button class="filter-pill-btn" data-category="celebrity" role="tab">Celebrity Shoots (85)</button>
+            <button class="filter-pill-btn" data-category="fashion" role="tab">Fashion Shoots (44)</button>
+            <button class="filter-pill-btn" data-category="interior" role="tab">Heritage Interiors (50)</button>
+          </div>
+
+          <div class="gallery-search-box">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="gallerySearchInput" class="gallery-search-input" placeholder="Search shoot type, lighting or set...">
+          </div>
+        </div>
+
+        <!-- Dynamic Continuous Masonry Container -->
+        <div class="masonry-container" id="masonryGalleryGrid">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+
+        <!-- Load More Action -->
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button id="loadMoreGalleryBtn" class="load-more-btn">Load More Artifacts</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TESTIMONIALS SECTION (Industry Voices)
+           ==================================================================== -->
+      <section class="testimonials-section" id="testimonials">
+        <div class="section-header-block">
+          <div class="section-eyebrow">Production Feedback</div>
+          <h2 class="section-heading">VOICES OF THE CREATORS</h2>
+          <p class="section-subtext">Cinematographers, Directors & Artists on Swapno Sandhani</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "The play of natural north-facing daylight across thirty-year-old brass and terracotta gives Swapno Sandhani an organic depth you simply cannot replicate in a soundstage studio."
+            </p>
+            <div class="testimonial-author-row">
+              <div class="author-monogram">AS</div>
+              <div>
+                <div class="author-name">Arjun Sen</div>
+                <div class="author-role">National Award-Winning Cinematographer</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "Every corner tells a genuine story. From Didimoni’s literature nooks to the tribal bronze carvings, the authentic pan-Indian texture immediately elevates any cinematic scene."
+            </p>
+            <div class="testimonial-author-row">
+              <div class="author-monogram">RB</div>
+              <div>
+                <div class="author-name">Ritwika Banerjee</div>
+                <div class="author-role">Production Designer, OTT & Feature Films</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "High ceilings, quiet residential ambiance, and exquisite antique props already in place. It cuts production setup time in half while delivering magnificent visual richness."
+            </p>
+            <div class="testimonial-author-row">
+              <div class="author-monogram">DR</div>
+              <div>
+                <div class="author-name">Devashish Roy</div>
+                <div class="author-role">Fashion & Editorial Photographer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           ADDRESS & LOCATION BUREAU (Moderna Reference Architecture)
+           ==================================================================== -->
+      <section class="location-bureau-section" id="location">
+        <img src="photos/interior/location-bureau-bg.jpg" alt="12 Deshapriya Park Road Heritage Interior" onerror="this.src='photos/marriage/IMG-20261121-WA0006.jpg'">
+        <div class="location-bureau-overlay">
+          <h2 class="location-bureau-title">ADDRESS OF THE SPACE</h2>
+          <div class="location-address-highlight">12 Deshapriya Park Road, Kolkata 700026</div>
+          <p class="location-bureau-desc">
+            Nestled in the prime South Kolkata cultural district. Quiet leafy neighborhood with seamless vehicular access, generator backup, and equipment load-in access.
+          </p>
+          <div class="location-action-buttons">
+            <a href="#inquiry" class="recce-pill-btn">Schedule Recce Visit</a>
+            <a href="https://maps.google.com/?q=12+Deshapriya+Park+Road+Kolkata+700026" target="_blank" rel="noopener noreferrer" class="maps-link-btn">Open In Google Maps ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PRODUCTION INQUIRY & BOOKING FORM (Moderna Reference Architecture)
+           ==================================================================== -->
+      <section class="inquiry-booking-section" id="inquiry">
+        <div class="hero-eyebrow">Direct Custodian Coordination</div>
+        <h2 class="section-heading">PLAN A SHOOT OR VISIT RECCE</h2>
+        <p class="section-subtext">For feature films, OTT series, commercial ad shoots, fashion lookbooks, and private archival walkthroughs.</p>
+
+        <div class="inquiry-form-card">
+          <form id="shootBookingForm">
+            <div class="inquiry-form-grid">
+              <!-- Production House / Name -->
+              <div class="input-group">
+                <label class="input-label" for="productionName">Name / Production House</label>
+                <input type="text" id="productionName" class="minimal-underline-input" placeholder="e.g. Red Chillies / SVF / Independent" required>
+              </div>
+
+              <!-- Contact Phone / WhatsApp -->
+              <div class="input-group">
+                <label class="input-label" for="productionPhone">Phone / WhatsApp (+91)</label>
+                <input type="tel" id="productionPhone" class="minimal-underline-input" placeholder="e.g. +91 98300 00000" required>
+              </div>
+
+              <!-- Shoot Type -->
+              <div class="input-group">
+                <label class="input-label" for="shootType">Production Category</label>
+                <select id="shootType" class="minimal-underline-select">
+                  <option value="Marriage & Pre-Wedding Shoot">Marriage & Pre-Wedding Shoot</option>
+                  <option value="Celebrity & VIP Shoot / Media">Celebrity & VIP Shoot / Media</option>
+                  <option value="Fashion & Editorial Lookbook">Fashion & Editorial Lookbook</option>
+                  <option value="Heritage Interior & Film / OTT">Heritage Interior & Film / OTT Series</option>
+                  <option value="TV Commercial & Brand Film">TV Commercial & Brand Film</option>
+                  <option value="Curated Archival Recce">Curated Archival Walkthrough & Recce</option>
+                </select>
+              </div>
+
+              <!-- Preferred Date & Schedule -->
+              <div class="input-group">
+                <label class="input-label" for="shootDate">Preferred Date & Shift</label>
+                <input type="text" id="shootDate" class="minimal-underline-input" placeholder="e.g. 15 Dec — Full Day (12 Hrs)" required>
+              </div>
+
+              <!-- Crew Capacity -->
+              <div class="input-group">
+                <label class="input-label" for="crewSize">Crew Capacity</label>
+                <select id="crewSize" class="minimal-underline-select">
+                  <option value="Small Crew (<10 people)">Small Crew (&lt;10 people)</option>
+                  <option value="Medium Crew (10 - 25 people)" selected>Medium Crew (10 - 25 people)</option>
+                  <option value="Large Production (25 - 50 people)">Large Production (25 - 50 people)</option>
+                </select>
+              </div>
+
+              <!-- Specific Requirements -->
+              <div class="input-group">
+                <label class="input-label" for="shootRequirements">Specific Requirements</label>
+                <input type="text" id="shootRequirements" class="minimal-underline-input" placeholder="e.g. Living room day scene, antique props">
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions-row">
+              <button type="submit" class="instant-whatsapp-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                </svg>
+                Instant WhatsApp Booking
+              </button>
+
+              <button type="submit" class="primary-submit-btn">Send Booking Request</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Direct Contacts Links -->
+        <div class="direct-contact-strip">
+          <div style="display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 12px;">
+            <a href="tel:+918584832277" class="contact-phone-link">+91 85848 32277</a>
+            <span style="color: var(--border-accent); font-size: 26px; font-weight: 300;">/</span>
+            <a href="tel:+919748486524" class="contact-phone-link">+91 97484 86524</a>
+          </div>
+          <a href="mailto:jhavinay3@gmail.com" class="contact-email-link">JHAVINAY3@GMAIL.COM</a>
+
+          <!-- Social & Quick Action Icons -->
+          <div class="social-icons-row">
+            <a href="https://wa.me/918584832277" target="_blank" rel="noopener noreferrer" class="social-circle-item" title="WhatsApp +91 85848 32277">WA 1</a>
+            <a href="https://wa.me/919748486524" target="_blank" rel="noopener noreferrer" class="social-circle-item" title="WhatsApp +91 97484 86524">WA 2</a>
+            <a href="tel:+918584832277" class="social-circle-item" title="Call +91 85848 32277">PH 1</a>
+            <a href="tel:+919748486524" class="social-circle-item" title="Call +91 97484 86524">PH 2</a>
+            <a href="mailto:jhavinay3@gmail.com" class="social-circle-item" title="Email Us">EM</a>
+            <a href="https://maps.google.com/?q=12+Deshapriya+Park+Road+Kolkata+700026" target="_blank" rel="noopener noreferrer" class="social-circle-item" title="Open Map">MAP</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SITE FOOTER
+           ==================================================================== -->
+      <footer class="site-footer">
+        <div>© 2026 SWAPNO SANDHANI (DREAM ~ FINDER). ALL RIGHTS RESERVED.</div>
+        <div class="footer-nav-links">
+          <a href="#about">Story</a>
+          <a href="#sets">Spaces</a>
+          <a href="#gallery">Catalog</a>
+          <a href="#location">Address</a>
+          <a href="#inquiry">Inquiries</a>
+        </div>
+      </footer>
+
+    </div><!-- /outer-editorial-frame -->
+  </div><!-- /site-wrapper -->
+
+  <!-- ======================================================================
+       FULL-SCREEN PROVENANCE LIGHTBOX MODAL
+       ====================================================================== -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Artifact Provenance Viewer">
+    <div class="lightbox-content-shell">
+
+      <!-- Left Media Viewport -->
+      <div class="lightbox-media-viewport" id="lightboxMediaViewport">
+        <button class="lightbox-nav-arrow prev" id="lightboxPrevBtn" aria-label="Previous Image">‹</button>
+        <img id="lightboxActiveImg" class="lightbox-active-img" src="" alt="Artifact View">
+        <button class="lightbox-nav-arrow next" id="lightboxNextBtn" aria-label="Next Image">›</button>
+      </div>
+
+      <!-- Right Info & Provenance Drawer -->
+      <div class="lightbox-info-drawer">
+        <div>
+          <button class="drawer-close-btn" id="lightboxCloseBtn" aria-label="Close Viewer">×</button>
+          <div class="drawer-tag" id="lightboxTag">Curated Artifact</div>
+          <h3 class="drawer-title" id="lightboxTitle">Artifact Title</h3>
+
+          <!-- Origin & Region -->
+          <div class="drawer-meta-section">
+            <div class="drawer-meta-label">Origin & Tradition</div>
+            <div class="drawer-meta-val" id="lightboxOrigin">Pan-Indian Artifact</div>
+          </div>
+
+          <!-- Lighting & Production Specs -->
+          <div class="drawer-meta-section">
+            <div class="drawer-meta-label">Production & Lighting Specs</div>
+            <div class="drawer-meta-val" id="lightboxLighting">Natural Light Direction</div>
+          </div>
+
+          <!-- Custodian Notes -->
+          <div class="drawer-meta-section">
+            <div class="drawer-meta-label">30-Year Custodian Note</div>
+            <div class="drawer-meta-val" id="lightboxNotes">Curated by Indrakshi & Vinay</div>
+          </div>
+        </div>
+
+        <!-- Drawer Action Footer -->
+        <div class="drawer-actions-footer">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <span style="font-size: 11px; color: var(--text-muted); letter-spacing: 1.5px;" id="lightboxCounter">1 / 225</span>
+            <span style="font-size: 11px; color: var(--accent-crimson); letter-spacing: 1.5px;">12 DESHAPRIYA PARK RD</span>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button onclick="copyRootSetInfo()" class="instant-whatsapp-btn" style="flex: 1; justify-content: center; font-size: 11px; padding: 12px 14px;" title="Copy Set Specs">Share Set 📋</button>
+            <button onclick="inquireAboutItem()" class="primary-submit-btn" style="flex: 1.4; justify-content: center; font-size: 11px; padding: 12px 14px;">Inquire Set ↗</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Direct WhatsApp Action -->
+  <a href="https://wa.me/918584832277?text=Hello%20Swapno%20Sandhani%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20shooting%20space%20at%2012%20Deshapriya%20Park%20Road." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-pill" aria-label="WhatsApp Custodian">
+    <span class="pulse-dot"></span>
+    <span>Book Recce / WhatsApp ↗</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="rootToastNotification" class="toast-notification">Set specs copied to clipboard!</div>
+
+</body>
+</html>
